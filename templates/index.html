@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Phishing Email Detection</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        [hidden] {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>🛡️ Phishing Email Detection</h1>
+        <p>Detect suspicious emails using Machine Learning</p>
+    </header>
+
+    <main class="container">
+
+        <section class="analyzer-card">
+
+            <h2>Email Analyzer</h2>
+
+            <p>
+                Paste your email content below to check whether
+                it is potentially phishing or safe.
+            </p>
+
+            <form id="emailForm">
+
+                <label for="emailInput">Email Content</label>
+
+                <textarea
+                    id="emailInput"
+                    name="email"
+                    placeholder="Paste your email content here..."
+                    rows="8"
+                    required
+                ></textarea>
+
+                <div class="button-group">
+
+                    <button type="submit" id="analyzeBtn">
+                        Analyze Email
+                    </button>
+
+                    <button type="button" id="clearBtn">
+                        Clear
+                    </button>
+
+                </div>
+
+            </form>
+
+            <div id="loading" hidden>
+                Analyzing email... Please wait.
+            </div>
+
+            <div id="errorBox" hidden></div>
+
+        </section>
+
+        <section id="resultSection" class="result-section" hidden>
+
+            <h2>Analysis Result</h2>
+
+            <h3 id="predictionResult"></h3>
+
+            <p id="securityMessage"></p>
+
+            <div class="probability-section">
+
+                <h3>Phishing Probability</h3>
+
+                <span id="phishingProbability">0%</span>
+
+                <div class="progress-container">
+                    <div id="phishingBar" class="progress-bar phishing-bar"></div>
+                </div>
+
+                <h3>Safe Email Probability</h3>
+
+                <span id="safeProbability">0%</span>
+
+                <div class="progress-container">
+                    <div id="safeBar" class="progress-bar safe-bar"></div>
+                </div>
+
+            </div>
+
+            <div class="features-section">
+
+                <h3>Email Features</h3>
+
+                <p>URL Count: <strong id="urlCount">0</strong></p>
+
+                <p>Suspicious Keywords: <strong id="keywordCount">0</strong></p>
+
+                <p>Email Length: <strong id="emailLength">0</strong></p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Phishing Email Detection System | Machine Learning Project</p>
+    </footer>
+
+    <!-- JavaScript file - Keep this at the bottom -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
